@@ -1,0 +1,20 @@
+
+import Hero from './components/Hero'
+import About from './components/About'
+import Skills from './components/Skills'
+import Projects from './components/Projects'
+import Contact from './components/Contact'
+import ParticlesBg from './components/ParticlesBg'
+
+export default function App() {
+  return (
+    <div className="bg-black text-white min-h-screen">
+      <ParticlesBg />
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Contact />
+    </div>
+  )
+}
