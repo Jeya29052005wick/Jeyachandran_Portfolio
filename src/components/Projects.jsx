@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiGithub, FiExternalLink } from 'react-icons/fi';
+import { FiGithub } from 'react-icons/fi';
 
 const projectCategories = ['All', 'AI & LLMs', 'Mobile Apps', 'Web UIs'];
 
@@ -40,16 +40,16 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" className="relative py-28 px-6 overflow-hidden bg-[#030014]/40">
+    <section id="projects" className="relative py-28 px-6 overflow-hidden">
       <div className="max-w-6xl mx-auto relative z-10">
         
         {/* Section Title */}
         <div className="text-center mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
           >
             Featured <span className="text-gradient-purple">Projects</span>
@@ -58,15 +58,15 @@ export default function Projects() {
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto rounded-full"
           />
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-gray-400 max-w-xl mx-auto mt-4 font-light"
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-gray-400 max-w-xl mx-auto mt-4 font-light text-sm"
           >
             Explore my latest public developments, pushed to GitHub. Click any card to inspect the repository.
           </motion.p>
@@ -81,7 +81,7 @@ export default function Projects() {
               className={`relative px-6 py-2.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 border ${
                 filter === cat
                   ? 'text-white border-transparent'
-                  : 'text-gray-400 border-white/5 bg-white/5 hover:text-white hover:border-white/10'
+                  : 'text-gray-400 border-white/10 bg-white/5 hover:text-white hover:border-white/20'
               }`}
             >
               {filter === cat && (
@@ -97,20 +97,17 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid */}
-        <motion.div
-          layout
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.div
                 layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
                 key={project.title}
-                className="glass-premium rounded-3xl overflow-hidden flex flex-col justify-between group h-full border border-white/5"
+                className="glass-premium rounded-3xl overflow-hidden flex flex-col justify-between group h-full border border-white/5 transition-all duration-300"
               >
                 {/* Decorative Header Gradient Box */}
                 <div className={`h-32 bg-gradient-to-br ${project.gradient} relative overflow-hidden flex items-end p-6`}>
@@ -162,7 +159,7 @@ export default function Projects() {
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
       </div>
     </section>

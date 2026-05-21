@@ -31,16 +31,16 @@ const stats = [
 
 export default function About() {
   return (
-    <section id="about" className="relative py-28 px-6 overflow-hidden bg-[#030014]/40">
+    <section id="about" className="relative py-28 px-6 overflow-hidden">
       <div className="max-w-6xl mx-auto relative z-10">
         
         {/* Section Heading */}
         <div className="text-center mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5 }}
             className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
           >
             About <span className="text-gradient-purple">Me</span>
@@ -49,7 +49,7 @@ export default function About() {
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto rounded-full"
           />
         </div>
@@ -59,10 +59,10 @@ export default function About() {
           
           {/* Left Column: Biography */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.6 }}
             className="lg:col-span-6 space-y-6"
           >
             <h3 className="text-2xl md:text-3xl font-semibold text-white">
@@ -70,9 +70,9 @@ export default function About() {
             </h3>
             
             <p className="text-gray-300 leading-relaxed text-lg font-light">
-              I am a highly driven Software Engineer currently pursuing my 3rd year in 
-              <span className="text-white font-medium"> B.Tech Information Technology</span> at 
-              <span className="text-white font-medium"> PSNA College of Engineering and Technology</span>. 
+              I am a highly driven Software Engineer currently pursuing my 3rd year in{' '}
+              <span className="text-white font-medium">B.Tech Information Technology</span> at{' '}
+              <span className="text-white font-medium">PSNA College of Engineering and Technology</span>. 
               My technical journey is focused on solving complex challenges by blending solid engineering 
               practices with intelligent, interactive interfaces.
             </p>
@@ -101,16 +101,16 @@ export default function About() {
 
           {/* Right Column: Interactive Stats Grid */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             className="lg:col-span-6 grid sm:grid-cols-2 gap-6"
           >
             {stats.map((stat, idx) => (
               <div
                 key={idx}
-                className="glass-premium p-6 rounded-2xl border border-white/5 flex flex-col justify-between min-h-[160px] group hover:-translate-y-1"
+                className="glass-premium p-6 rounded-2xl border border-white/5 flex flex-col justify-between min-h-[160px] group hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="flex justify-between items-start mb-4">
                   <div className="p-3 bg-white/5 rounded-xl border border-white/10 group-hover:border-purple-500/30 transition-colors duration-300">
@@ -124,7 +124,7 @@ export default function About() {
                   <p className="text-sm font-semibold text-gray-300 mb-0.5">
                     {stat.label}
                   </p>
-                  <p className="text-xs text-gray-500 leading-normal">
+                  <p className="text-xs text-gray-400 leading-normal">
                     {stat.desc}
                   </p>
                 </div>

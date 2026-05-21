@@ -9,7 +9,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative py-12 px-6 border-t border-white/5 bg-[#030014]/60 backdrop-blur-md overflow-hidden">
+    <footer className="relative py-12 px-6 border-t border-white/10 bg-[#0b0c1a] overflow-hidden">
       {/* Decorative gradient back flash */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-purple-600/5 filter blur-[60px] pointer-events-none -z-10" />
 
@@ -17,20 +17,20 @@ export default function Footer() {
         
         {/* Brand/Signature */}
         <div className="flex flex-col items-center md:items-start gap-1">
-          <p className="text-base font-bold tracking-wide text-white">
+          <p className="text-lg font-bold tracking-wide text-white">
             Jeyachandran<span className="text-purple-500">.S</span>
           </p>
-          <p className="text-xs text-gray-500 font-light">
+          <p className="text-xs text-gray-400 font-light">
             Software Engineer & App Architect
           </p>
         </div>
 
         {/* Copyright notice */}
         <div className="text-center">
-          <p className="text-xs text-gray-400 font-light leading-relaxed">
+          <p className="text-sm text-gray-300 font-light leading-relaxed">
             &copy; {new Date().getFullYear()} Jeyachandran S. All Rights Reserved.
           </p>
-          <p className="text-[10px] text-gray-600 mt-1 font-light">
+          <p className="text-xs text-gray-500 mt-1 font-light">
             Designed & Engineered with Passion.
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function Footer() {
               href="https://github.com/Jeya29052005wick"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-purple-400 transition-colors duration-300"
+              className="text-gray-300 hover:text-purple-400 transition-colors duration-300"
               aria-label="GitHub profile"
             >
               <FaGithub className="w-5 h-5" />
@@ -51,7 +51,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/jeyachandran-s-9a7159296"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-cyan-400 transition-colors duration-300"
+              className="text-gray-300 hover:text-cyan-400 transition-colors duration-300"
               aria-label="LinkedIn profile"
             >
               <FaLinkedin className="w-5 h-5" />
@@ -61,7 +61,7 @@ export default function Footer() {
           <a
             href="#home"
             onClick={handleScrollToTop}
-            className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500/50 text-gray-400 hover:text-white transition-all duration-300"
+            className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-purple-500/50 text-gray-300 hover:text-white transition-all duration-300"
             aria-label="Scroll back to top"
           >
             <FiArrowUp className="w-4 h-4" />

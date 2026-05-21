@@ -29,21 +29,11 @@ const skillCategories = [
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-};
-
 const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: 'easeOut' },
+    transition: { duration: 0.5, ease: 'easeOut' },
   },
 };
 
@@ -55,10 +45,10 @@ export default function Skills() {
         {/* Section Title */}
         <div className="text-center mb-20">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
           >
             My Tech <span className="text-gradient-purple">Stack</span>
@@ -67,34 +57,30 @@ export default function Skills() {
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="h-1 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto rounded-full"
           />
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-gray-400 max-w-xl mx-auto mt-4 font-light"
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-gray-400 max-w-xl mx-auto mt-4 font-light text-sm"
           >
             A curated list of frameworks, databases, libraries, and languages I use to build scalable products.
           </motion.p>
         </div>
 
         {/* Categories Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid md:grid-cols-2 gap-8"
-        >
+        <div className="grid md:grid-cols-2 gap-8">
           {skillCategories.map((category, idx) => (
             <motion.div
               key={idx}
               variants={cardVariants}
-              whileHover={{ y: -6 }}
-              className="glass-premium p-8 rounded-3xl relative overflow-hidden group border border-white/5"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-60px' }}
+              className="glass-premium p-8 rounded-3xl relative overflow-hidden group border border-white/5 transition-all duration-300"
               style={{
                 boxShadow: `0 10px 30px -10px ${category.glow}`,
               }}
@@ -128,7 +114,7 @@ export default function Skills() {
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
       </div>
     </section>
